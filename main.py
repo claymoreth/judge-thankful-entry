@@ -11,6 +11,10 @@ ENTRY_TEXT = "By the time you reach this one, it will be late, and the window be
 
 
 def main() -> None:
+    # The gate accepts 1 to 1000 Unicode code points, not only whitespace.
+    # Fail loudly here rather than shipping an entry the gate would refuse.
+    if not 1 <= len(ENTRY_TEXT) <= 1000 or not ENTRY_TEXT.strip():
+        raise SystemExit("ENTRY_TEXT must be 1-1000 non-blank characters")
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"
